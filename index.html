@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIA — Lista de Espera</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light only; }
+  * { -webkit-color-scheme: light; color-scheme: light; }
+  :root {
+    --creme: #F5EFE6;
+    --verde: #2D5740;
+    --verde2: #3a6e51;
+    --terra: #B05B3B;
+    --cinza: #A8A8A0;
+    --texto: #3A3A38;
+    --fundo: #F0EBE3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #F5F4F1 !important;
+    font-family: 'Jost', sans-serif;
+    color: var(--texto);
+    min-height: 100vh;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .anim-1 { animation: fadeUp 0.8s ease forwards; opacity: 0; }
+  .anim-2 { animation: fadeUp 0.8s 0.15s ease forwards; opacity: 0; }
+  .anim-3 { animation: fadeUp 0.8s 0.3s ease forwards; opacity: 0; }
+  .anim-4 { animation: fadeUp 0.8s 0.45s ease forwards; opacity: 0; }
+  .anim-5 { animation: fadeUp 0.8s 0.6s ease forwards; opacity: 0; }
+  .anim-6 { animation: fadeUp 0.8s 0.75s ease forwards; opacity: 0; }
+
+  header {
+    padding: 36px 40px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    animation: fadeIn 1s ease forwards;
+  }
+
+  .logo-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    font-weight: 400;
+    letter-spacing: 14px;
+    color: var(--verde);
+    line-height: 1;
+  }
+
+  .logo-linha {
+    width: 180px;
+    height: 1px;
+    background: var(--verde);
+    opacity: 0.3;
+  }
+
+  .logo-dots {
+    display: flex;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .logo-dot { width: 9px; height: 9px; border-radius: 50%; }
+  .ld1 { background: #B05B3B; }
+  .ld2 { background: #A8A8A0; }
+  .ld3 { background: var(--verde); }
+
+  .logo-sub {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--cinza);
+    font-weight: 300;
+    margin-top: 6px;
+  }
+
+  .hero {
+    text-align: center;
+    padding: 20px 40px 48px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--terra);
+    font-weight: 500;
+    margin-bottom: 18px;
+  }
+
+  .hero-titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--verde);
+    margin-bottom: 16px;
+  }
+
+  .hero-titulo em {
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .hero-desc {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.85;
+    font-weight: 300;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .sep {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 560px;
+    margin: 0 auto 48px;
+    padding: 0 40px;
+  }
+  .sep-linha { flex: 1; height: 1px; background: rgba(45,87,64,0.15); }
+  .sep-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--terra); opacity: 0.5; }
+
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 0 24px 64px;
+  }
+
+  .card {
+    background: var(--creme);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(45,87,64,0.06);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .card:hover {
+    box-shadow: 0 8px 32px rgba(45,87,64,0.12);
+    transform: translateY(-2px);
+  }
+
+  /* ── CARD MAPA CLÍNICO — destaque ── */
+  .card-mapa {
+    background: var(--verde);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-mapa::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.08);
+    pointer-events: none;
+  }
+
+  .card-mapa::after {
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    left: -40px;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.06);
+    pointer-events: none;
+  }
+
+  .card-mapa .card-topo {
+    padding: 32px 28px 22px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-mapa .card-badge {
+    background: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.9);
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .card-mapa .card-nome {
+    color: var(--creme);
+    font-size: 38px;
+  }
+
+  .card-mapa .card-subtitulo {
+    color: rgba(255,255,255,0.5);
+  }
+
+  .card-mapa .card-descricao {
+    color: rgba(255,255,255,0.75);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 13.5px;
+    line-height: 1.9;
+  }
+
+  .card-mapa .card-info .info-item {
+    color: rgba(255,255,255,0.55);
+  }
+
+  .card-mapa .info-icon { background: rgba(255,255,255,0.4); }
+
+  .card-mapa .card-form {
+    background: rgba(0,0,0,0.15);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-mapa .form-titulo {
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* tag "lançamento em breve" */
+  .tag-breve {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--terra);
+    background: rgba(176,91,59,0.08);
+    border: 1px solid rgba(176,91,59,0.2);
+    padding: 5px 12px;
+    border-radius: 100px;
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+
+  .tag-breve-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--terra);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  /* cards normais */
+  .card-topo {
+    padding: 28px 28px 20px;
+    position: relative;
+  }
+
+  .card-badge {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 100px;
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+
+  .badge-imersao { background: rgba(45,87,64,0.1); color: var(--verde); }
+  .badge-pos { background: rgba(176,91,59,0.1); color: var(--terra); }
+
+  .card-nome {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 500;
+    color: var(--verde);
+    line-height: 1.05;
+    margin-bottom: 6px;
+  }
+
+  .card-subtitulo {
+    font-size: 12px;
+    color: var(--cinza);
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+
+  .card-descricao {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.8;
+    font-weight: 300;
+    border-top: 1px solid rgba(45,87,64,0.08);
+    padding-top: 16px;
+  }
+
+  .card-info {
+    display: flex;
+    gap: 20px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: #888;
+    font-weight: 400;
+  }
+
+  .info-icon {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+  }
+  .ii-verde { background: var(--verde); }
+  .ii-terra { background: var(--terra); }
+
+  .card-form {
+    background: rgba(45,87,64,0.04);
+    padding: 22px 28px 28px;
+    border-top: 1px solid rgba(45,87,64,0.08);
+  }
+
+  .card-form-pos {
+    background: rgba(176,91,59,0.04);
+    border-top: 1px solid rgba(176,91,59,0.1);
+  }
+
+  .form-titulo {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--cinza);
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    margin-top: 4px;
+  }
+
+  .btn-mapa {
+    background: var(--creme);
+    color: var(--verde);
+  }
+  .btn-mapa:hover {
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    transform: translateY(-1px);
+  }
+
+  .btn-imersao {
+    background: var(--verde);
+    color: var(--creme);
+  }
+  .btn-imersao:hover {
+    background: var(--verde2);
+    box-shadow: 0 4px 16px rgba(45,87,64,0.25);
+    transform: translateY(-1px);
+  }
+
+  .btn-pos {
+    background: var(--terra);
+    color: var(--creme);
+  }
+  .btn-pos:hover {
+    background: #c4673f;
+    box-shadow: 0 4px 16px rgba(176,91,59,0.25);
+    transform: translateY(-1px);
+  }
+
+  .btn:active { transform: translateY(0); }
+
+  /* separador entre mapa e os outros */
+  .sec-label {
+    max-width: 560px;
+    margin: 0 auto 16px;
+    padding: 0 24px;
+  }
+
+  .sec-label-txt {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--cinza);
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .sec-label-txt::before,
+  .sec-label-txt::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(45,87,64,0.12);
+  }
+
+  .rodape {
+    text-align: center;
+    padding: 0 24px 48px;
+  }
+
+  .rodape-texto {
+    font-size: 11px;
+    color: var(--cinza);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .rodape-texto a {
+    color: var(--verde);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(45,87,64,0.2);
+  }
+
+  @media (max-width: 480px) {
+    .logo { font-size: 48px; letter-spacing: 10px; }
+    .hero-titulo { font-size: 32px; }
+    .card-topo { padding: 22px 20px 16px; }
+    .card-form { padding: 18px 20px 22px; }
+    .card-nome { font-size: 28px; }
+    .card-mapa .card-nome { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-wrap anim-1">
+    <div class="logo">NIA</div>
+    <div class="logo-linha"></div>
+    <div class="logo-dots">
+      <div class="logo-dot ld1"></div>
+      <div class="logo-dot ld2"></div>
+      <div class="logo-dot ld3"></div>
+    </div>
+    <div class="logo-sub">Núcleo Interdisciplinar de Alimentação</div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-eyebrow anim-2">Em breve</div>
+  <h1 class="hero-titulo anim-3">Formação que <em>integra</em><br>o que a clínica exige</h1>
+  <p class="hero-desc anim-4">
+    Um ecossistema desenvolvido por especialistas atuantes, para profissionais de saúde que querem ir além do protocolo e pensar de forma verdadeiramente interdisciplinar.
+  </p>
+</div>
+
+<div class="sep anim-5">
+  <div class="sep-linha"></div>
+  <div class="sep-dot"></div>
+  <div class="sep-linha"></div>
+</div>
+
+<div class="cards">
+
+  <!-- ── MAPA CLÍNICO — primeiro e em destaque ── -->  <!-- IMERSÃO -->
+  <div class="card anim-6">
+    <div class="card-topo">
+      
+      <div class="card-nome">NIA Imersão</div>
+      <div class="card-descricao">
+        12 horas de imersão online com raciocínio clínico real, casos atravessando os três olhares — nutricional, oral-motor e comportamental — de forma integrada.
+      </div>
+      <div class="card-info">
+        <div class="info-item">
+          <div class="info-icon ii-verde"></div>
+          12h online
+        </div>
+        <div class="info-item">
+          <div class="info-icon ii-verde"></div>
+          Vagas limitadas
+        </div>
+        <div class="info-item">
+          <div class="info-icon ii-verde"></div>
+          Lista tem acesso antecipado
+        </div>
+      </div>
+    </div>
+    <div class="card-form">
+      <div class="form-titulo">Quero entrar na lista</div>
+      <button class="btn btn-imersao" onclick="abrirForm('imersao')">Quero ser avisada(o)</button>
+    </div>
+  </div>
+
+  <!-- ESPECIALIZAÇÃO -->
+  <div class="card anim-6">
+    <div class="card-topo">
+      
+      <div class="card-nome">NIA Especialização</div>
+      <div class="card-subtitulo">Pós-Graduação em Terapia Alimentar</div>
+      <div class="card-descricao">
+        A primeira pós-graduação do Brasil com título de especialista em Terapia Alimentar com atuação interdisciplinar. Desenvolvida por profissionais atuantes. A ética e a saúde do seu paciente são muito importantes — não usamos protocolos "da moda" ou dados com poucas evidências científicas.
+      </div>
+      <div class="card-info">
+        <div class="info-item">
+          <div class="info-icon ii-terra"></div>
+          Pós-Graduação
+        </div>
+        <div class="info-item">
+          <div class="info-icon ii-terra"></div>
+          Título de Especialista
+        </div>
+      </div>
+    </div>
+    <div class="card-form card-form-pos">
+      <div class="form-titulo">Quero entrar na lista</div>
+      <button class="btn btn-pos" onclick="abrirForm('pos')">Quero ser avisada(o)</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="rodape">
+  <p class="rodape-texto">
+    Desenvolvido por Allyne Marcon-Dawson, Ingrid Felicidade e Natany Ferreira Silva<br>
+    Psicologia · Nutrição · Fonoaudiologia<br><br>
+    <a href="#">@nia.alimentacao</a> · Nenhum spam. Só o que importa.
+  </p>
+</div>
+
+<script>
+  const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSc8h6InzeSKfwHKZboOTWgIBlUCOTnCAAg4S2cgD7ExjKChmA/viewform';
+
+  function abrirForm(produto) {
+    window.open(FORM_URL, '_blank');
+  }
+</script>
+
+</body>
+</html>
